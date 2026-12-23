@@ -1,22 +1,9 @@
 version: 0.2
 
 phases:
-  install:
-    runtime-versions:
-      nodejs: 18
-    commands:
-      - echo "building git node app with codebuild"
-
   build:
     commands:
-      - npm ci
-      - npm run build
-
-  post_build:
-    commands:
-      - ls -la build
-
-artifacts:
-  base-directory: build
-  files:
-    - '**/*'
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 982081085703.dkr.ecr.us-east-1.amazonaws.com
+      - docker build -t front .
+      - docker tag front:latest 982081085703.dkr.ecr.us-east-1.amazonaws.com/front:latest
+      - docker push 982081085703.dkr.ecr.us-east-1.amazonaws.com/front:latest
