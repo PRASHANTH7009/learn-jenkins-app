@@ -1,0 +1,22 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18
+    commands:
+      - echo "building git node app with codebuild"
+
+  build:
+    commands:
+      - npm ci
+      - npm run build
+
+  post_build:
+    commands:
+      - ls -la build
+
+artifacts:
+  base-directory: build
+  files:
+    - '**/*'
